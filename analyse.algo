@@ -1,0 +1,33 @@
+
+ALGORITHM AnalysePhrase
+VAR
+    m :INTEGER:=1
+    ch: CHAR
+    nbCar, nbMots, nbVoy: INTEGER
+BEGIN
+    WRITE "je vais aller manger . :"
+    READ phrase
+    nbCar <- 0
+    nbMots <- 0
+    nbVoy <- 0
+    i <- 1
+          WHILE i <= LENGTH(phrase) DO
+        ch <- phrase[i]
+        nbCar <- nbCar + 1
+        IF ch = ' ' THEN
+            nbMots <- nbMots + 1
+        ENDIF
+        IF ch = 'a' OR ch = 'e' OR ch = 'i' OR ch = 'o' OR ch = 'u' OR ch = 'y' THEN
+               nbVoy <- nbVoy + 1
+        ENDIF
+        IF ch = '.' THEN
+            EXIT WHILE
+        ENDIF
+        i <- i + 1
+    ENDWHILE
+    IF nbCar > 0 THEN
+        nbMots <- nbMots + 1
+    ENDIF
+
+    
+END
